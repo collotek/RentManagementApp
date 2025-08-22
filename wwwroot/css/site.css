@@ -1,0 +1,40 @@
+:root{
+  --bg:#f7f8fc; --panel:#ffffff; --text:#0f172a; --muted:#6b7280;
+  --brand:#2563eb; --ok:#16a34a; --warn:#f59e0b; --danger:#ef4444;
+  --radius:16px; --shadow:0 10px 30px rgba(2,6,23,.06);
+}
+html, body { height:100%; background:var(--bg); color:var(--text); }
+body, button, input, select, textarea { font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+a { text-decoration: none; color: inherit; }
+
+/* Shell */
+.app-shell{ display:grid; grid-template-columns:260px minmax(0,1fr); min-height:100vh; }
+.app-nav{ background:#1f2937; color:#e5e7eb; padding:24px 16px; position:sticky; top:0; height:100vh; overflow:auto; box-shadow: inset -1px 0 0 rgba(255,255,255,.06); }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; margin:6px 6px 18px; }
+.brand-logo{ font-size:20px; }
+.nav-group{ margin:18px 0; }
+.nav-title{ font-size:12px; color:#9ca3af; text-transform:uppercase; letter-spacing:.08em; margin:0 8px 8px; }
+.app-nav a{ display:flex; align-items:center; gap:10px; padding:10px 12px; margin:4px 6px; border-radius:10px; color:#e5e7eb; opacity:.85; }
+.app-nav a:hover{ background:rgba(255,255,255,.07); opacity:1; }
+.app-nav a.active{ background:#111827; outline:2px solid rgba(255,255,255,.08); opacity:1; }
+
+.app-main{ padding:28px; }
+.app-main-inner{ max-width:1280px; margin:0 auto; }
+
+/* Page + cards */
+.page-header{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; }
+.page-header h1{ font-size:32px; font-weight:700; margin:0; }
+.page-subtitle{ color:var(--muted); margin-top:6px; }
+.card{ background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow); }
+.card-pad{ padding:18px; }
+
+/* Controls */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; background:#f3f4f6; color:#111827; border:1px solid #e5e7eb; cursor:pointer; }
+.btn:hover{ background:#e5e7eb; }
+.form-control{ width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb; background:#fff; }
+label{ font-size:12px; color:var(--muted); display:block; margin-bottom:6px; }
+
+/* Utils */
+.kpi-muted{ color:var(--muted); font-size:12px; margin-top:6px; }
+.mb-4{ margin-bottom:16px; }
+.mt-4{ margin-top:16px; }

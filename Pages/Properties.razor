@@ -1,0 +1,531 @@
+@page "/properties"
+@using RentalManagementApp.Services.Contracts
+@inject IPropertyService PropertyService
+
+<PageTitle>Properties - RentManager Pro</PageTitle>
+
+<div class="properties-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Properties</h1>
+            <p>Manage your rental properties</p>
+        </div>
+        <div class="header-actions">
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="oi oi-magnifying-glass"></i>
+                    <input type="text" placeholder="Search properties..." />
+                </div>
+                <div class="filter-dropdown">
+                    <i class="oi oi-funnel"></i>
+                    <select>
+                        <option>All Properties</option>
+                        <option>Active</option>
+                        <option>Maintenance</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary">
+                <i class="oi oi-plus"></i> Add Property
+            </button>
+        </div>
+    </div>
+
+    <div class="properties-grid">
+        <div class="property-card">
+            <div class="property-header">
+                <h3>Sunset Apartments</h3>
+                <span class="status-badge active">active</span>
+            </div>
+            <div class="property-location">
+                <i class="oi oi-map-marker"></i>
+                <span>123 Main St, Downtown</span>
+            </div>
+            <div class="property-metrics">
+                <div class="metric">
+                    <span class="label">Units</span>
+                    <span class="value">24</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Rent Range</span>
+                    <span class="value">$1,200 - $1,800</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Occupied</span>
+                    <span class="value occupied">22/24</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Value</span>
+                    <span class="value">$2,400,000</span>
+                </div>
+            </div>
+            <div class="property-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn delete">
+                    <i class="oi oi-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-header">
+                <h3>Garden View Complex</h3>
+                <span class="status-badge active">active</span>
+            </div>
+            <div class="property-location">
+                <i class="oi oi-map-marker"></i>
+                <span>456 Oak Ave, Suburbs</span>
+            </div>
+            <div class="property-metrics">
+                <div class="metric">
+                    <span class="label">Units</span>
+                    <span class="value">18</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Rent Range</span>
+                    <span class="value">$1,000 - $1,500</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Occupied</span>
+                    <span class="value moderate">16/18</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Value</span>
+                    <span class="value">$1,800,000</span>
+                </div>
+            </div>
+            <div class="property-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn delete">
+                    <i class="oi oi-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-header">
+                <h3>Executive Townhomes</h3>
+                <span class="status-badge active">active</span>
+            </div>
+            <div class="property-location">
+                <i class="oi oi-map-marker"></i>
+                <span>789 Pine St, Uptown</span>
+            </div>
+            <div class="property-metrics">
+                <div class="metric">
+                    <span class="label">Units</span>
+                    <span class="value">12</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Rent Range</span>
+                    <span class="value">$2,000 - $2,500</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Occupied</span>
+                    <span class="value occupied">11/12</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Value</span>
+                    <span class="value">$3,600,000</span>
+                </div>
+            </div>
+            <div class="property-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn delete">
+                    <i class="oi oi-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-header">
+                <h3>Riverside Lofts</h3>
+                <span class="status-badge maintenance">maintenance</span>
+            </div>
+            <div class="property-location">
+                <i class="oi oi-map-marker"></i>
+                <span>321 River Rd, Waterfront</span>
+            </div>
+            <div class="property-metrics">
+                <div class="metric">
+                    <span class="label">Units</span>
+                    <span class="value">8</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Rent Range</span>
+                    <span class="value">$1,800 - $2,200</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Occupied</span>
+                    <span class="value moderate">6/8</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Value</span>
+                    <span class="value">$2,200,000</span>
+                </div>
+            </div>
+            <div class="property-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn delete">
+                    <i class="oi oi-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="portfolio-summary">
+        <h3>Portfolio Summary</h3>
+        <div class="summary-metrics">
+            <div class="summary-metric">
+                <span class="value">4</span>
+                <span class="label">Total Properties</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">62</span>
+                <span class="label">Total Units</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">55</span>
+                <span class="label">Occupied Units</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">$10M</span>
+                <span class="label">Total Value</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .properties-container {
+        padding: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header-content h1 {
+        margin: 0 0 8px 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .header-content p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-filter {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 12px;
+        color: #9ca3af;
+    }
+
+    .search-box input {
+        padding: 10px 10px 10px 35px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        width: 250px;
+        font-size: 0.9rem;
+    }
+
+    .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-dropdown i {
+        color: #6b7280;
+    }
+
+    .filter-dropdown select {
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: white;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .properties-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .property-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .property-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .property-header h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-badge.active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.maintenance {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .property-location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .property-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .metric .label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .metric .value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .metric .value.occupied {
+        color: #10b981;
+    }
+
+    .metric .value.moderate {
+        color: #f59e0b;
+    }
+
+    .property-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 8px 12px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #374151;
+    }
+
+    .action-btn:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    .action-btn.view:hover {
+        color: #3b82f6;
+        border-color: #3b82f6;
+    }
+
+    .action-btn.edit:hover {
+        color: #f59e0b;
+        border-color: #f59e0b;
+    }
+
+    .action-btn.delete:hover {
+        color: #ef4444;
+        border-color: #ef4444;
+    }
+
+    .portfolio-summary {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    .portfolio-summary h3 {
+        margin: 0 0 25px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+    }
+
+    .summary-metric {
+        text-align: center;
+    }
+
+    .summary-metric .value {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #3b82f6;
+        margin-bottom: 8px;
+    }
+
+    .summary-metric .label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .header-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-filter {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box input {
+            width: 100%;
+        }
+
+        .properties-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .property-metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .property-actions {
+            flex-wrap: wrap;
+        }
+
+        .summary-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>

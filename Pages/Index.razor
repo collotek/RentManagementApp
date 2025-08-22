@@ -1,0 +1,77 @@
+@page "/"
+@using RentalManagementApp.Models
+@using RentalManagementApp.Services
+@using Syncfusion.Blazor.Charts
+@using Syncfusion.Blazor.Cards
+@inject DashboardService DashboardService
+
+<h3>Dashboard</h3>
+
+@if (DashboardData == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="dashboard-summary">
+        <SfCard>
+            <CardHeader>
+                Total Properties
+            </CardHeader>
+            <CardContent>
+                <h2>@DashboardData.TotalProperties</h2>
+            </CardContent>
+        </SfCard>
+
+        <SfCard>
+            <CardHeader>
+                Total Tenants
+            </CardHeader>
+            <CardContent>
+                <h2>@DashboardData.TotalTenants</h2>
+            </CardContent>
+        </SfCard>
+
+        <SfCard>
+            <CardHeader>
+                Total Payments
+            </CardHeader>
+            <CardContent>
+                <h2>@DashboardData.TotalPayments</h2>
+            </CardContent>
+        </SfCard>
+
+        <SfCard>
+            <CardHeader>
+                Total Maintenance Requests
+            </CardHeader>
+            <CardContent>
+                <h2>@DashboardData.TotalMaintenanceRequests</h2>
+            </CardContent>
+        </SfCard>
+    </div>
+
+    <div class="dashboard-charts">
+        <SfChart Title="Payments Over Months">
+            <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"></ChartPrimaryXAxis>
+            <ChartPrimaryYAxis LabelFormat="${value}"></ChartPrimaryYAxis>
+
+            <ChartSeriesCollection>
+                <ChartSeries DataSource="@DashboardData.PaymentsOverTime"
+                             XName="Month" YName="TotalAmount"
+                             Type="ChartSeriesType.Column"
+                             Name="Payments">
+                </ChartSeries>
+            </ChartSeriesCollection>
+        </SfChart>
+    </div>
+}
+
+@code {
+    private DashboardModel DashboardData;
+
+    protected override async Task OnInitializedAsync()
+    {
+        DashboardData = await DashboardService.GetDashboardDataAsync();
+    }
+}

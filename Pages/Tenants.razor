@@ -1,0 +1,555 @@
+@page "/tenants"
+@using RentalManagementApp.Services.Contracts
+@inject ITenantService TenantService
+
+<PageTitle>Tenants - RentManager Pro</PageTitle>
+
+<div class="tenants-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Tenants</h1>
+            <p>Manage your rental tenants and their information</p>
+        </div>
+        <div class="header-actions">
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="oi oi-magnifying-glass"></i>
+                    <input type="text" placeholder="Search tenants..." />
+                </div>
+                <div class="filter-dropdown">
+                    <i class="oi oi-funnel"></i>
+                    <select>
+                        <option>All Tenants</option>
+                        <option>Active</option>
+                        <option>Inactive</option>
+                        <option>Notice</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary">
+                <i class="oi oi-plus"></i> Add Tenant
+            </button>
+        </div>
+    </div>
+
+    <div class="tenants-grid">
+        <div class="tenant-card">
+            <div class="tenant-header">
+                <div class="tenant-avatar">
+                    <img src="Images/Profile/JohnDoe.jpg" alt="John Doe" />
+                </div>
+                <div class="tenant-info">
+                    <h3>John Doe</h3>
+                    <span class="status-badge active">active</span>
+                </div>
+            </div>
+            <div class="tenant-details">
+                <div class="detail-item">
+                    <i class="oi oi-envelope-closed"></i>
+                    <span>john.doe@email.com</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-phone"></i>
+                    <span>(555) 123-4567</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-home"></i>
+                    <span>Unit 204 - Sunset Apartments</span>
+                </div>
+            </div>
+            <div class="tenant-metrics">
+                <div class="metric">
+                    <span class="label">Rent</span>
+                    <span class="value">$1,200/month</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Lease End</span>
+                    <span class="value">Dec 31, 2024</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Payment Status</span>
+                    <span class="value status-paid">Paid</span>
+                </div>
+            </div>
+            <div class="tenant-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn message">
+                    <i class="oi oi-chat"></i> Message
+                </button>
+            </div>
+        </div>
+
+        <div class="tenant-card">
+            <div class="tenant-header">
+                <div class="tenant-avatar">
+                    <img src="Images/Profile/JaneSmith.jpg" alt="Jane Smith" />
+                </div>
+                <div class="tenant-info">
+                    <h3>Jane Smith</h3>
+                    <span class="status-badge active">active</span>
+                </div>
+            </div>
+            <div class="tenant-details">
+                <div class="detail-item">
+                    <i class="oi oi-envelope-closed"></i>
+                    <span>jane.smith@email.com</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-phone"></i>
+                    <span>(555) 987-6543</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-home"></i>
+                    <span>Unit 101 - Garden View Complex</span>
+                </div>
+            </div>
+            <div class="tenant-metrics">
+                <div class="metric">
+                    <span class="label">Rent</span>
+                    <span class="value">$1,100/month</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Lease End</span>
+                    <span class="value">Mar 15, 2025</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Payment Status</span>
+                    <span class="value status-overdue">Overdue</span>
+                </div>
+            </div>
+            <div class="tenant-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn message">
+                    <i class="oi oi-chat"></i> Message
+                </button>
+            </div>
+        </div>
+
+        <div class="tenant-card">
+            <div class="tenant-header">
+                <div class="tenant-avatar">
+                    <img src="Images/Profile/MikeJohnson.jpg" alt="Mike Johnson" />
+                </div>
+                <div class="tenant-info">
+                    <h3>Mike Johnson</h3>
+                    <span class="status-badge notice">notice</span>
+                </div>
+            </div>
+            <div class="tenant-details">
+                <div class="detail-item">
+                    <i class="oi oi-envelope-closed"></i>
+                    <span>mike.johnson@email.com</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-phone"></i>
+                    <span>(555) 456-7890</span>
+                </div>
+                <div class="detail-item">
+                    <i class="oi oi-home"></i>
+                    <span>Unit 305 - Executive Townhomes</span>
+                </div>
+            </div>
+            <div class="tenant-metrics">
+                <div class="metric">
+                    <span class="label">Rent</span>
+                    <span class="value">$2,200/month</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Lease End</span>
+                    <span class="value">Jan 31, 2025</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Payment Status</span>
+                    <span class="value status-pending">Pending</span>
+                </div>
+            </div>
+            <div class="tenant-actions">
+                <button class="action-btn view">
+                    <i class="oi oi-eye"></i> View
+                </button>
+                <button class="action-btn edit">
+                    <i class="oi oi-pencil"></i> Edit
+                </button>
+                <button class="action-btn message">
+                    <i class="oi oi-chat"></i> Message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tenants-summary">
+        <h3>Tenants Summary</h3>
+        <div class="summary-metrics">
+            <div class="summary-metric">
+                <span class="value">45</span>
+                <span class="label">Total Tenants</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">38</span>
+                <span class="label">Active Tenants</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">5</span>
+                <span class="label">Notice Given</span>
+            </div>
+            <div class="summary-metric">
+                <span class="value">2</span>
+                <span class="label">Overdue Payments</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tenants-container {
+        padding: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header-content h1 {
+        margin: 0 0 8px 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .header-content p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-filter {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 12px;
+        color: #9ca3af;
+    }
+
+    .search-box input {
+        padding: 10px 10px 10px 35px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        width: 250px;
+        font-size: 0.9rem;
+    }
+
+    .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-dropdown i {
+        color: #6b7280;
+    }
+
+    .filter-dropdown select {
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: white;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .tenants-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .tenant-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tenant-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .tenant-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .tenant-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .tenant-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tenant-info {
+        flex: 1;
+    }
+
+    .tenant-info h3 {
+        margin: 0 0 5px 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-badge.active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.notice {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .tenant-details {
+        margin-bottom: 20px;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .detail-item i {
+        width: 16px;
+        color: #9ca3af;
+    }
+
+    .tenant-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .metric .label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .metric .value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .metric .value.status-paid {
+        color: #10b981;
+    }
+
+    .metric .value.status-overdue {
+        color: #ef4444;
+    }
+
+    .metric .value.status-pending {
+        color: #f59e0b;
+    }
+
+    .tenant-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 8px 12px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #374151;
+    }
+
+    .action-btn:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    .action-btn.view:hover {
+        color: #3b82f6;
+        border-color: #3b82f6;
+    }
+
+    .action-btn.edit:hover {
+        color: #f59e0b;
+        border-color: #f59e0b;
+    }
+
+    .action-btn.message:hover {
+        color: #10b981;
+        border-color: #10b981;
+    }
+
+    .tenants-summary {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    .tenants-summary h3 {
+        margin: 0 0 25px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .summary-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+    }
+
+    .summary-metric {
+        text-align: center;
+    }
+
+    .summary-metric .value {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #3b82f6;
+        margin-bottom: 8px;
+    }
+
+    .summary-metric .label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .header-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-filter {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box input {
+            width: 100%;
+        }
+
+        .tenants-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tenant-metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .tenant-actions {
+            flex-wrap: wrap;
+        }
+
+        .summary-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>

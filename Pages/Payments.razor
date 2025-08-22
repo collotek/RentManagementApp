@@ -1,0 +1,700 @@
+@page "/payments"
+@using RentalManagementApp.Services.Contracts
+@inject IPaymentService PaymentService
+
+<PageTitle>Payments - RentManager Pro</PageTitle>
+
+<div class="payments-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Payments</h1>
+            <p>Track rent payments and manage financial transactions</p>
+        </div>
+        <div class="header-actions">
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="oi oi-magnifying-glass"></i>
+                    <input type="text" placeholder="Search payments..." />
+                </div>
+                <div class="filter-dropdown">
+                    <i class="oi oi-funnel"></i>
+                    <select>
+                        <option>All Payments</option>
+                        <option>Paid</option>
+                        <option>Pending</option>
+                        <option>Overdue</option>
+                        <option>Late</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary">
+                <i class="oi oi-plus"></i> Record Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Financial Summary Cards -->
+    <div class="financial-summary">
+        <div class="summary-card revenue">
+            <div class="card-icon">
+                <i class="oi oi-dollar"></i>
+            </div>
+            <div class="card-content">
+                <h3>Collected This Month</h3>
+                <div class="amount">$24,580</div>
+                <div class="change positive">+12.5% from last month</div>
+            </div>
+        </div>
+
+        <div class="summary-card outstanding">
+            <div class="card-icon">
+                <i class="oi oi-clock"></i>
+            </div>
+            <div class="card-content">
+                <h3>Outstanding Amount</h3>
+                <div class="amount">$8,420</div>
+                <div class="change warning">3 tenants overdue</div>
+            </div>
+        </div>
+
+        <div class="summary-card rate">
+            <div class="card-icon">
+                <i class="oi oi-graph"></i>
+            </div>
+            <div class="card-content">
+                <h3>Collection Rate</h3>
+                <div class="amount">94.2%</div>
+                <div class="change positive">+2.1% improvement</div>
+            </div>
+        </div>
+
+        <div class="summary-card late">
+            <div class="card-icon">
+                <i class="oi oi-exclamation-triangle"></i>
+            </div>
+            <div class="card-content">
+                <h3>Late Payments</h3>
+                <div class="amount">5</div>
+                <div class="change negative">2 urgent cases</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    <div class="payments-table-container">
+        <div class="table-header">
+            <h3>Recent Payments</h3>
+            <div class="table-actions">
+                <button class="btn btn-secondary">
+                    <i class="oi oi-download"></i> Export
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="oi oi-filter"></i> Advanced Filter
+                </button>
+            </div>
+        </div>
+
+        <div class="payments-table">
+            <div class="table-row header">
+                <div class="col">Tenant</div>
+                <div class="col">Property/Unit</div>
+                <div class="col">Amount</div>
+                <div class="col">Due Date</div>
+                <div class="col">Status</div>
+                <div class="col">Actions</div>
+            </div>
+
+            <div class="table-row">
+                <div class="col tenant-info">
+                    <div class="tenant-avatar">
+                        <img src="Images/Profile/JohnDoe.jpg" alt="John Doe" />
+                    </div>
+                    <div class="tenant-details">
+                        <div class="name">John Doe</div>
+                        <div class="email">john.doe@email.com</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="property">Sunset Apartments</div>
+                    <div class="unit">Unit 204</div>
+                </div>
+                <div class="col amount">$1,200</div>
+                <div class="col due-date">Dec 1, 2024</div>
+                <div class="col">
+                    <span class="status-badge paid">Paid</span>
+                </div>
+                <div class="col actions">
+                    <button class="action-btn view" title="View Details">
+                        <i class="oi oi-eye"></i>
+                    </button>
+                    <button class="action-btn edit" title="Edit Payment">
+                        <i class="oi oi-pencil"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="col tenant-info">
+                    <div class="tenant-avatar">
+                        <img src="Images/Profile/JaneSmith.jpg" alt="Jane Smith" />
+                    </div>
+                    <div class="tenant-details">
+                        <div class="name">Jane Smith</div>
+                        <div class="email">jane.smith@email.com</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="property">Garden View Complex</div>
+                    <div class="unit">Unit 101</div>
+                </div>
+                <div class="col amount">$1,100</div>
+                <div class="col due-date">Dec 1, 2024</div>
+                <div class="col">
+                    <span class="status-badge overdue">Overdue</span>
+                </div>
+                <div class="col actions">
+                    <button class="action-btn view" title="View Details">
+                        <i class="oi oi-eye"></i>
+                    </button>
+                    <button class="action-btn edit" title="Edit Payment">
+                        <i class="oi oi-pencil"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="col tenant-info">
+                    <div class="tenant-avatar">
+                        <img src="Images/Profile/MikeJohnson.jpg" alt="Mike Johnson" />
+                    </div>
+                    <div class="tenant-details">
+                        <div class="name">Mike Johnson</div>
+                        <div class="email">mike.johnson@email.com</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="property">Executive Townhomes</div>
+                    <div class="unit">Unit 305</div>
+                </div>
+                <div class="col amount">$2,200</div>
+                <div class="col due-date">Dec 1, 2024</div>
+                <div class="col">
+                    <span class="status-badge pending">Pending</span>
+                </div>
+                <div class="col actions">
+                    <button class="action-btn view" title="View Details">
+                        <i class="oi oi-eye"></i>
+                    </button>
+                    <button class="action-btn edit" title="Edit Payment">
+                        <i class="oi oi-pencil"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="col tenant-info">
+                    <div class="tenant-avatar">
+                        <img src="Images/Profile/SarahWilson.jpg" alt="Sarah Wilson" />
+                    </div>
+                    <div class="tenant-details">
+                        <div class="name">Sarah Wilson</div>
+                        <div class="email">sarah.wilson@email.com</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="property">Riverside Lofts</div>
+                    <div class="unit">Unit 102</div>
+                </div>
+                <div class="col amount">$1,800</div>
+                <div class="col due-date">Dec 1, 2024</div>
+                <div class="col">
+                    <span class="status-badge paid">Paid</span>
+                </div>
+                <div class="col actions">
+                    <button class="action-btn view" title="View Details">
+                        <i class="oi oi-eye"></i>
+                    </button>
+                    <button class="action-btn edit" title="Edit Payment">
+                        <i class="oi oi-pencil"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overdue Payments Alert -->
+    <div class="overdue-alert">
+        <div class="alert-header">
+            <i class="oi oi-exclamation-triangle"></i>
+            <h3>Overdue Payments Require Attention</h3>
+        </div>
+        <div class="overdue-list">
+            <div class="overdue-item">
+                <span class="tenant-name">Jane Smith</span>
+                <span class="amount">$1,100</span>
+                <span class="days-late">5 days late</span>
+                <button class="btn btn-warning">Send Reminder</button>
+            </div>
+            <div class="overdue-item">
+                <span class="tenant-name">David Brown</span>
+                <span class="amount">$1,500</span>
+                <span class="days-late">3 days late</span>
+                <button class="btn btn-warning">Send Reminder</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .payments-container {
+        padding: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header-content h1 {
+        margin: 0 0 8px 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .header-content p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 1rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-filter {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 12px;
+        color: #9ca3af;
+    }
+
+    .search-box input {
+        padding: 10px 10px 10px 35px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        width: 250px;
+        font-size: 0.9rem;
+    }
+
+    .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-dropdown i {
+        color: #6b7280;
+    }
+
+    .filter-dropdown select {
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: white;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background: #f3f4f6;
+        color: #374151;
+        border: 1px solid #d1d5db;
+    }
+
+    .btn-secondary:hover {
+        background: #e5e7eb;
+    }
+
+    .btn-warning {
+        background: #f59e0b;
+        color: white;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .btn-warning:hover {
+        background: #d97706;
+    }
+
+    .financial-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+    }
+
+    .summary-card.revenue .card-icon { background: #10b981; }
+    .summary-card.outstanding .card-icon { background: #f59e0b; }
+    .summary-card.rate .card-icon { background: #3b82f6; }
+    .summary-card.late .card-icon { background: #ef4444; }
+
+    .card-content h3 {
+        margin: 0 0 8px 0;
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .amount {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .change {
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .change.positive { color: #10b981; }
+    .change.warning { color: #f59e0b; }
+    .change.negative { color: #ef4444; }
+
+    .payments-table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        margin-bottom: 30px;
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .table-header h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .table-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .payments-table {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .table-row {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr;
+        gap: 20px;
+        padding: 15px 20px;
+        align-items: center;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .table-row.header {
+        background: #f9fafb;
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-row:last-child {
+        border-bottom: none;
+    }
+
+    .tenant-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .tenant-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .tenant-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tenant-details .name {
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 2px;
+    }
+
+    .tenant-details .email {
+        font-size: 0.8rem;
+        color: #6b7280;
+    }
+
+    .property {
+        font-weight: 500;
+        color: #111827;
+        margin-bottom: 2px;
+    }
+
+    .unit {
+        font-size: 0.8rem;
+        color: #6b7280;
+    }
+
+    .amount {
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .due-date {
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-badge.paid {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.overdue {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .status-badge.pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b7280;
+    }
+
+    .action-btn:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    .action-btn.view:hover {
+        color: #3b82f6;
+        border-color: #3b82f6;
+    }
+
+    .action-btn.edit:hover {
+        color: #f59e0b;
+        border-color: #f59e0b;
+    }
+
+    .overdue-alert {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        border-radius: 12px;
+        padding: 25px;
+    }
+
+    .alert-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .alert-header i {
+        font-size: 1.5rem;
+        color: #f59e0b;
+    }
+
+    .alert-header h3 {
+        margin: 0;
+        color: #92400e;
+        font-size: 1.2rem;
+    }
+
+    .overdue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .overdue-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 8px;
+        border: 1px solid #fbbf24;
+    }
+
+    .overdue-item .tenant-name {
+        font-weight: 600;
+        color: #111827;
+        min-width: 120px;
+    }
+
+    .overdue-item .amount {
+        font-weight: 600;
+        color: #ef4444;
+        min-width: 80px;
+    }
+
+    .overdue-item .days-late {
+        color: #6b7280;
+        font-size: 0.9rem;
+        min-width: 100px;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .header-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-filter {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box input {
+            width: 100%;
+        }
+
+        .financial-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .table-row {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .table-row.header {
+            display: none;
+        }
+
+        .overdue-item {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .overdue-item .tenant-name,
+        .overdue-item .amount,
+        .overdue-item .days-late {
+            min-width: auto;
+        }
+    }
+</style>
